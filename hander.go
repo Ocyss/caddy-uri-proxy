@@ -35,7 +35,6 @@ func (h *UriProxy) Provision(ctx caddy.Context) error {
 	h.logger.Info(
 		"uri_proxy module initialized",
 		zap.Stringp("entrance", h.Entrance),
-		zap.Bool("privacy", h.Privacy),
 		zap.Duration("timeout", h.Timeout),
 		zap.Stringp("user_agent", h.UserAgent),
 	)
@@ -96,13 +95,6 @@ func (h UriProxy) ServeHTTP(w http.ResponseWriter, r *http.Request, next caddyht
 		}
 	}
 
-	if !h.Privacy {
-		if clientIP := r.Header.Get("X-Forwarded-For"); clientIP != "" {
-			proxyReq.Header.Set("X-Forwarded-For", clientIP+", "+r.RemoteAddr)
-		} else {
-			proxyReq.Header.Set("X-Forwarded-For", r.RemoteAddr)
-		}
-	}
 	if h.UserAgent != nil {
 		proxyReq.Header.Set("User-Agent", *h.UserAgent)
 	}

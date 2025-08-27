@@ -18,7 +18,6 @@ A simple and efficient Caddy module for implementing URI proxy forwarding functi
 
 - 🚀 **Simple to Use**: Specify proxy targets directly through URL paths
 - 🔒 **Secure Entrance**: Configurable entrance path for enhanced access control
-- 🕵️ **Privacy Protection**: Optional client IP forwarding control
 - ⚡ **High Performance**: Built on Go's native HTTP client with connection pooling
 - 🎯 **Flexible Configuration**: Customizable timeout and User-Agent settings
 - 📝 **Detailed Logging**: Comprehensive request logging and error information
@@ -50,7 +49,6 @@ COPY --from=builder /usr/bin/caddy /usr/bin/caddy
 ```caddyfile
 uri_proxy [<entrance>] {
     entrance <path>
-    privacy <true|false>
     timeout <duration>
     user_agent <string>
 }
@@ -61,7 +59,6 @@ uri_proxy [<entrance>] {
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
 | `entrance` | string | none | Access entrance path for enhanced security |
-| `privacy` | boolean | `true` | Enable privacy mode (don't forward client IP, X-Forwarded-For) |
 | `timeout` | duration | `60s` | Proxy request timeout |
 | `user_agent` | string | none | Custom User-Agent header |
 
@@ -97,7 +94,6 @@ Access examples:
 :8080 {
     uri_proxy {
         entrance foo
-        privacy false
         timeout 30s
     }
 }
@@ -151,7 +147,6 @@ The module includes the following validation rules:
 
 - ✅ Entrance path length must not exceed 32 characters
 - ✅ Timeout must be a valid Go duration format
-- ✅ Privacy setting must be a boolean value
 
 ## 🚨 Important Notes
 

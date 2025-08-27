@@ -19,7 +19,6 @@
 
 - 🚀 **简单易用**：通过 URL 路径直接指定代理目标
 - 🔒 **安全入口**：可配置入口路径，增加访问控制
-- 🕵️ **隐私保护**：可选择是否转发客户端真实 IP
 - ⚡ **高性能**：基于 Go 原生 HTTP 客户端，支持连接复用
 - 🎯 **灵活配置**：支持自定义超时时间和 User-Agent
 - 📝 **详细日志**：提供详细的请求日志和错误信息
@@ -51,7 +50,6 @@ COPY --from=builder /usr/bin/caddy /usr/bin/caddy
 ```caddyfile
 uri_proxy [<entrance>] {
     entrance <path>
-    privacy <true|false>
     timeout <duration>
     user_agent <string>
 }
@@ -62,7 +60,6 @@ uri_proxy [<entrance>] {
 | 参数 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
 | `entrance` | string | 无 | 访问入口路径，用于增加安全性 |
-| `privacy` | boolean | `true` | 是否启用隐私模式（不转发客户端 IP, X-Forwarded-For） |
 | `timeout` | duration | `60s` | 代理请求超时时间 |
 | `user_agent` | string | 无 | 自定义 User-Agent 头 |
 
@@ -98,8 +95,8 @@ uri_proxy [<entrance>] {
 :8080 {
     uri_proxy {
         entrance foo
-        privacy false
         timeout 30s
+        user_agent "URIProxy/1.0"
     }
 }
 ```

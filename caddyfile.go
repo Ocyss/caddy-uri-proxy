@@ -3,7 +3,6 @@ package caddyup
 import (
 	"fmt"
 	"net/http"
-	"strconv"
 	"time"
 
 	"github.com/caddyserver/caddy/v2"
@@ -13,7 +12,6 @@ import (
 
 type UriProxy struct {
 	Entrance  *string       `json:"entrance,omitempty"`
-	Privacy   bool          `json:"privacy,omitempty"`
 	Timeout   time.Duration `json:"timeout,omitempty"`
 	UserAgent *string       `json:"user_agent,omitempty"`
 
@@ -23,7 +21,6 @@ type UriProxy struct {
 }
 
 func (h *UriProxy) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
-	h.Privacy = true
 	h.Timeout = time.Duration(60 * time.Second)
 
 	for d.Next() {
@@ -41,15 +38,6 @@ func (h *UriProxy) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
 				}
 				v := d.Val()
 				h.Entrance = &v
-			case "privacy":
-				if !d.NextArg() {
-					return d.ArgErr()
-				}
-				p, err := strconv.ParseBool(d.Val())
-				if err != nil {
-					return d.Errf("invalid privacy value: %s", d.Val())
-				}
-				h.Privacy = p
 			case "timeout":
 				if !d.NextArg() {
 					return d.ArgErr()

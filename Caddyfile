@@ -6,5 +6,9 @@
 }
 
 :18080 {
-    uri_proxy asd
+    uri_proxy {
+        entrance foo
+        timeout 30s
+        user_agent "URIProxy/1.0"
+    }
 }
